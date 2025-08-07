@@ -8,7 +8,10 @@ from .serializers import RegisterSerializer, UserProfileSerializer, BankDetailSe
 from .models import BankDetail
 from rest_framework.permissions import IsAuthenticated
 
+
+
 User = get_user_model()
+
 
 # 🔐 LOGIN VIEW
 @api_view(['POST'])

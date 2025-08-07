@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "cashout",
     "backoffice",
     'corsheaders',
+    'marketing',
 ]
 
 MIDDLEWARE = [

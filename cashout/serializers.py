@@ -6,9 +6,6 @@ class CashoutRequestSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = CashoutRequest
-        fields = ['id', 'requested_amount', 'fee', 'final_amount', 'approved', 'created_at']
-        read_only_fields = ['fee', 'approved', 'final_amount', 'created_at']
+        fields = ['id', 'user', 'requested_amount', 'fee', 'final_amount', 'approved', 'created_at']
+        read_only_fields = ['fee', 'final_amount', 'approved', 'created_at', 'user']
 
-    def create(self, validated_data):
-        validated_data['fee'] = 1000  # Set flat fee
-        return super().create(validated_data)

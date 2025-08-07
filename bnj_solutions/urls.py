@@ -17,6 +17,8 @@ urlpatterns = [
     path('api/', include('commissions.urls')),
     path('api/', include('cashout.urls')),
     path('api/', include('backoffice.urls')),
+    path('api/marketing/', include('marketing.urls')),
+
 ]
 
 # ✅ Append media file serving during development

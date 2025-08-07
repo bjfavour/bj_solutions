@@ -1,7 +1,6 @@
 from django.urls import path
-from .views import ProductListView, CategoryListView
+from .views import AffiliateProductListView
 
 urlpatterns = [
-    path('products/', ProductListView.as_view(), name='product-list'),
-    path('categories/', CategoryListView.as_view(), name='category-list'),
+    path('affiliate-products/', AffiliateProductListView.as_view(), name='affiliate-products'),
 ]

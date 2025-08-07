@@ -1,6 +1,6 @@
 from django.urls import path
-from .views import CashoutRequestListCreateView
+from .views import CashoutRequestView
 
 urlpatterns = [
-    path('cashout/', CashoutRequestListCreateView.as_view(), name='cashout'),
+    path('cashout/', CashoutRequestView.as_view(), name='cashout-request'),
 ]
