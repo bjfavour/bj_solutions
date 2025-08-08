@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
-  const token = localStorage.getItem("accessToken");
+  const token = localStorage.getItem("access");
 
   if (!token) {
     alert("You must login to view products.");
@@ -44,8 +44,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const affiliateLink = `http://localhost:8000/product/${product.id}/?ref=${username}`;
 
+        // Use product.image if available, else use placeholder
+        const imageUrl = product.image
+          ? `http://localhost:8000${product.image}`
+          : "https://via.placeholder.com/300x200?text=No+Image";
+
         card.innerHTML = `
           <div class="card h-100">
+            <img src="${imageUrl}" class="card-img-top" alt="${product.name}" style="height:200px; object-fit:cover;">
             <div class="card-body d-flex flex-column">
               <h5 class="card-title">${product.name}</h5>
               <p class="card-text"><strong>Category:</strong> ${product.category_name}</p>
